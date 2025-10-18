@@ -1,0 +1,41 @@
+create database örnek7;
+go
+use örnek7;
+go
+create table Date_Dimension(
+day_number int primary key,
+day_date varchar(20),
+week_number int,
+month_number int,
+year_number int);
+
+create table Customer_Dimension(
+Customer_id int primary key,
+customer_name varchar(20),
+customer_adress varchar(20),
+other_details varchar(30));
+
+create table Product_Dimension(
+Product_code varchar(20) primary key,
+product_name varchar(10),
+product_description varchar(10),
+pther_product_details int);
+
+create table Geographic_Dimension(
+geographic_area int primary key,
+geographic_area_name varchar(20),
+region varchar(20),
+country varchar(10),
+other_region_details varchar(20));
+
+create table Data_Warehouse_Facts(
+fact_id int primary key,
+customer_id int,
+day_number int,
+geographic_area int,
+product_code varchar(20),
+fact_name varchar(20),
+fact_description varchar(10),
+fact_amount int,
+fact_count varchar(20),
+other_fact_details varchar(20));
